@@ -1,40 +1,42 @@
-# dsh-whiteboard
+---
+description: "在 DeepSeek Harness 里新建、搜索和编辑 .drawio 白板，文件开放，可在 draw.io 里继续改"
+kind: "plugin-readme"
+---
 
-English | [中文](README.zh.md)
+# @guowenzhang/dsh-whiteboard
 
-## Why I built this plugin
+[English](<README.en.md>)
 
-I often need somewhere to jot down drafts while thinking. I used to do that in documents, but now that AI tools are part of my everyday workflow, I wanted that space right inside DeepSeek Harness. A whiteboard is more flexible for sketching ideas and mapping out processes. It uses the open `.drawio` file format, so boards can also be edited in draw.io and other compatible tools.
+## 背景
 
-In the plugin list, display names and descriptions follow the Harness language setting in English or Chinese (English is the default fallback); English names use the package name without its npm scope, Chinese names describe the purpose, and installation still uses the unchanged real package name.
+**先画下来再说。**
 
-## Screenshots
+思考时常需要一块地方记草稿，而文档不够灵活。这个插件把白板直接放进 DeepSeek Harness，适合随手记想法、梳理流程；文件用开放的 `.drawio` 格式，也能在 draw.io 等兼容工具里继续编辑。
 
-![Whiteboard gallery with name search](docs/images/gallery.png)
+## 截图
 
-![New whiteboard](docs/images/new-board.png)
+**白板列表**：卡片显示首页预览，顶部可按名称搜索。
 
-![Whiteboard editor](docs/images/editor.png)
+![白板列表与名称搜索](<docs/images/gallery.png>)
 
-The editor screenshot shows an earlier version. The current version keeps the gallery visible beside the editor.
+**编辑器**（旧版截图）：当前版本在编辑器旁保留白板列表。
 
-## Install
+![白板编辑器](<docs/images/editor.png>)
 
-Install the editor dependency first, then the whiteboard plugin:
+## 安装
+
+先装编辑器依赖，再装白板：
 
 ```sh
 npx @deepseek-ai/dsh plugin --profile web add @guowenzhang/dsh-drawioedit
 npx @deepseek-ai/dsh plugin --profile web add @guowenzhang/dsh-whiteboard
 ```
 
-Restart DSH Web, open **Whiteboards** in the left navigation, and click **New whiteboard** to confirm a name and get started. Click an existing card to continue editing.
+装完重启 DSH Web，打开左侧 **白板**，点 **新建白板** 即可开始。
 
-## Notes
+## 特点
 
-- The editor saves your drawings automatically; no manual saving is needed.
-- Boards are stored in the plugin's `files/` directory, not the current workspace. Back up that directory before updating, replacing, or uninstalling the plugin.
-- Deleting a board removes its file, so check before confirming.
-
-## License
-
-[Apache-2.0](LICENSE). See [NOTICE](NOTICE) for third-party notices.
+1. **新建只问名字**：浏览器先提议一个带时间戳的名称，确认后才在插件目录建 `.drawio` 文件。
+2. **自动保存**：绘图由 drawio 编辑器自动保存，不用手动存盘。
+3. **开放格式**：`.drawio` 文件可用 draw.io 等兼容工具打开并继续编辑。
+4. **存放位置固定**：白板在插件的 `files/` 目录，不在工作区，更新或卸载前先备份。

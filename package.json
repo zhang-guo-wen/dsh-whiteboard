@@ -1,6 +1,6 @@
 {
   "name": "@guowenzhang/dsh-whiteboard",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "packageManager": "pnpm@11.28.9",
   "description": "Whiteboards for DeepSeek Harness: a board gallery in the main panel and draw.io editing in the Sidebar, with boards stored inside the plugin",
   "type": "module",
@@ -15,7 +15,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.0-rc.1"
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
   },
   "dsh": {
     "bundle": {
@@ -43,7 +43,7 @@
     "files/README.md",
     "cordis.patch.yml",
     "README.md",
-    "README.zh.md",
+    "README.en.md",
     "LICENSE",
     "NOTICE"
   ],
